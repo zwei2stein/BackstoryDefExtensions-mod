@@ -3,7 +3,7 @@
     <name>BackstoryDef Extensions</name>
     <author>zwei2stein</author>
     <url>https://github.com/zwei2stein/BackstoryDefExtensions-mod/</url>
-    <description>Utility for creating better backstories: Hefdiffs, Passions, Genes and Ideologion memes can be added with a mod extension.</description>
+    <description>Utility for creating better backstories: Hediffs, Passions, Genes and Ideoligion memes can be added with a mod extension.</description>
     <packageId>zwei2stein.BackstoryDefExtensions</packageId>
     <modVersion>1.0.0</modVersion>
     <supportedVersions>
@@ -16,4 +16,7 @@
             <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
         </li>
     </modDependencies>
+    <loadAfter>
+        <li>brrainz.harmony</li>
+    </loadAfter>
 </ModMetaData>

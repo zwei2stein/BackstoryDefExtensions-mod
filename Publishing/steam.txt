@@ -50,7 +50,7 @@ Note: This is a best effort, ideo is picked from existing generated ideoligions 
 
 Note: Existing ideo is never modified.
 
-Note: Ideo forced by a PawnKindDef is respected.
+Note: Ideo forced by pawn generation request (quests, other mods) is respected.
 
 [hr][/hr]
 

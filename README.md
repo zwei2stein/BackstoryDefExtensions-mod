@@ -1,13 +1,13 @@
 
 # BackstoryDef Extensions
 
-![](/MOD/About/Preview.png)
+![](/Mod/About/Preview.png)
 
 Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=TODO>
 
 ## Quick about
 
-![](/MOD/About/ModIcon.png)
+![](/Mod/About/ModIcon.png)
 
 ### Steam mod page info
 
