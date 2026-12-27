@@ -40,8 +40,9 @@ public static class BackstoryGeneUtility
 
             if (entry.removeGeneDef != null)
             {
-                var gene = pawn.genes.GetGene(entry.removeGeneDef);
-                if (gene != null)
+                // Gene can be twice (Xeno + Endo)
+                var genesOfDef = pawn.genes.GenesListForReading.Where(gene => gene.def == entry.removeGeneDef).ToList();
+                foreach (var gene in genesOfDef)
                     pawn.genes.RemoveGene(gene);
             }
         }

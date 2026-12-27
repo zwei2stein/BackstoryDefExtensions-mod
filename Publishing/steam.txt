@@ -4,7 +4,9 @@ A dependency that lets modders add extra detail to backstories.
 
 See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/url].
 
-[h2]Features[/h2] 
+[h2]Features[/h2]
+
+Note: this applies at pawn generation, if someone patches vanilla child backstory that is gained by baby growing up, nothing will happen.
 
 [h3]BackstoryHediffExtension[/h3]
 
@@ -35,7 +37,7 @@ Note: If a pawn has a passion type from another mod, the +/- offset is not appli
 
 Note: Gene removal follows vanilla logic.
 
-Note: existing Xenotype is not modified.
+Note: Existing xenotype is not modified.
 
 [hr][/hr]
 
@@ -46,7 +48,7 @@ Note: existing Xenotype is not modified.
     [*]Make sure a pawn does not follow an ideoligion with a given meme
 [/list]
 
-Note: This is best effort. The ideoligion is picked from those that already exist in the world. If none fits, nothing happens.
+Note: This is best effort. The ideoligion is picked from those that already exist in the world. If none fits better than the current one, nothing happens.
 
 Note: Existing ideoligions are never modified.
 
