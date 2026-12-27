@@ -27,8 +27,8 @@ public class BackstoryIdeo
 
 public enum MemeAction : byte
 {
-    //Adopted: if not already assigned ideo with that meme, try to find one of existing ideos with that mem  and assign, with player ideo being first pick
+    //Adopted: if the pawn's ideo does not have that meme, try to find an existing ideo with it and assign it, with player ideos being the first pick
     Adopted,
-    //Not-Adopted: if pawn is assigned ideo with that meme, try to find one of existing ideos without that meme and assign it, with player ideo being first pick
+    //NotAdopted: if the pawn's ideo has that meme, try to find an existing ideo without it and assign it, with player ideos being the first pick
     NotAdopted
 }

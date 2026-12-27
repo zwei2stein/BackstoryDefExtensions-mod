@@ -17,14 +17,14 @@ public class BackstoryHediffExtension : DefModExtension
     }
 }
 
-// same fields as vanilla StartingHediff (from PawnKindDef), plus the part and skipping duplicated check
+// same fields as vanilla StartingHediff (from PawnKindDef), plus the part and a duplicate check
 public class BackstoryHediff : StartingHediff
 {
     public BodyPartDef part; // null: whole body
     public bool skipIfAlreadyExists = true;
 }
 
-// Implement this if you want custom hediff do something special before it is being added to pawn
+// Implement this if you want a custom hediff to do something special before it is added to the pawn
 public interface IBackstoryHediff
 {
     void PreAddFromBackstory(Pawn pawn, BackstoryDef backstory);

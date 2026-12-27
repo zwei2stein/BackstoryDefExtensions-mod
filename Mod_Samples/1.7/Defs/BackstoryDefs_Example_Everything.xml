@@ -5,13 +5,12 @@
         <defName>BackstoryDefExtensions_Backstory_MultiSample1</defName>
         <title>engineered genius</title>
         <titleShort>genius</titleShort>
-        <description>[PAWN_nameDef] was born with a purpose. [PAWN_possessive] world got attacked by superior enemy and [PAWN_pronoun] was supposed to turn the tide, a perfect scientist to erase enemy technological advantage. [PAWN_nameDef] fell short of expectations, along with rest of [PAWN_possessive] peers. Secret program ended quietly.</description>
+        <description>[PAWN_nameDef] was born with a purpose. [PAWN_possessive] world was under attack by a superior enemy, and [PAWN_pronoun] was supposed to turn the tide: a perfect scientist, engineered to erase the enemy's technological advantage. [PAWN_nameDef] fell short of expectations, along with the rest of [PAWN_possessive] peers. The secret program ended quietly.</description>
         <slot>Childhood</slot>
         <skillGains>
             <Intellectual>+5</Intellectual>
             <Medicine>+1</Medicine>
             <Artistic>+1</Artistic>
-            <Melee>-4</Melee>
         </skillGains>
         <disallowedTraits>
             <Bloodlust>0</Bloodlust>

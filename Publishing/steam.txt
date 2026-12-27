@@ -1,16 +1,16 @@
 [h1]BackstoryDef Extensions[/h1]
 
-Dependency, that allows a modder to add extra detail to backstories.
+A dependency that lets modders add extra detail to backstories.
 
-See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]Source code[/url].
+See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/url].
 
 [h2]Features[/h2] 
 
 [h3]BackstoryHediffExtension[/h3]
 
 [list]
-    [*]Add hediff to a pawn
-    [*]It can be an implant, missing eye or and addiction
+    [*]Add a hediff to a pawn
+    [*]It can be an implant, a missing eye or an addiction
 [/list]
 
 [hr][/hr]
@@ -19,10 +19,10 @@ See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]Source code[/
 
 [list]
     [*]Add or remove a passion to a skill of a pawn
-    [*]Force exact passion level, or +/- passion level.
+    [*]Force an exact passion level, or offset it by +/-.
 [/list]
 
-Note: if pawn has foreign modded passion, +/- might not be applied.
+Note: If a pawn has a passion type from another mod, the +/- offset is not applied.
 
 [hr][/hr]
 
@@ -33,24 +33,24 @@ Note: if pawn has foreign modded passion, +/- might not be applied.
     [*]Remove a gene
 [/list]
 
-Note: gene removal follows game logic.
+Note: Gene removal follows vanilla logic.
 
-Note: exising xenotype is not modified.
+Note: existing xenotype is not modified.
 
 [hr][/hr]
 
 [h3]BackstoryIdeoExtension[/h3]
 
 [list]
-    [*]Make sure a pawn follows ideology with given meme
-    [*]Make sure a pawn does not follow ideology with given meme
+    [*]Make sure a pawn follows an ideoligion with a given meme
+    [*]Make sure a pawn does not follow an ideoligion with a given meme
 [/list]
 
-Note: This is a best effort, ideo is picked from existing generated ideoligions and if there is no valid target, it does nothing.
+Note: This is best effort. The ideoligion is picked from those that already exist in the world. If none fits, nothing happens.
 
-Note: Existing ideo is never modified.
+Note: Existing ideoligions are never modified.
 
-Note: Ideo forced by pawn generation request (quests, other mods) is respected.
+Note: An ideoligion forced by the pawn generation request (quests, other mods) is respected.
 
 [hr][/hr]
 

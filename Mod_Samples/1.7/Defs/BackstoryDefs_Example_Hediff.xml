@@ -2,10 +2,10 @@
 <Defs>
     
     <BackstoryDef>
-        <defName>BackstoryDefExtensions_Backstory_HefdiffSample1</defName>
+        <defName>BackstoryDefExtensions_Backstory_HediffSample1</defName>
         <title>half-blinded child</title>
         <titleShort>half-blinded</titleShort>
-        <description>As a child, [PAWN_nameDef] has had an accident: [PAWN_possessive] eye was shot out by another child while playing with bow. [PAWN_pronoun] was angry at first, but [PAWN_possessive] friend showed true remorse. Accidents happen, and [PAWN_pronoun] was lucky to be alive and healed. Walking out with such positive outlook surprised everyone that knew [PAWN_nameDef].</description>
+        <description>As a child, [PAWN_nameDef] had an accident: another child shot out [PAWN_possessive] eye while they were playing with a bow. [PAWN_pronoun] was angry at first, but [PAWN_possessive] friend showed true remorse. Accidents happen, and [PAWN_pronoun] was lucky to survive and heal. [PAWN_possessive] positive outlook surprised everyone who knew [PAWN_objective].</description>
         <slot>Childhood</slot>
         <skillGains>
             <Shooting>-10</Shooting>

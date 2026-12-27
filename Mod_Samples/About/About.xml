@@ -16,7 +16,4 @@
             <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=TODO</steamWorkshopUrl>
         </li>
     </modDependencies>
-    <loadAfter>
-        <li>zwei2stein.BackstoryDefExtensions</li>
-    </loadAfter>
 </ModMetaData>

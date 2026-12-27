@@ -47,7 +47,7 @@ public static class BackstoryIdeoUtility
                     if (!pawn.ideo.Ideo.memes.Contains(entry.memeDef))
                     {
                         if (Prefs.DevMode)
-                            Log.Message($"[BackstoryIdeoUtility] pawns ideo already does not have, {entry.memeDef} meme, skipping.");
+                            Log.Message($"[BackstoryIdeoUtility] pawn's ideo already does not have {entry.memeDef} meme, skipping.");
                         continue;
                     }
                     
