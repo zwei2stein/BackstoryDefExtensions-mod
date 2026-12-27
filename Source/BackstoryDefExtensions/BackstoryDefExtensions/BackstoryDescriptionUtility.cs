@@ -27,16 +27,16 @@ public static class BackstoryDescriptionUtility
 
     private static IEnumerable<string> LinesFor(BackstoryDef backstory)
     {
-        var passions = Lines(backstory.GetModExtension<BackstoryPassionExtension>());
-        var hediffs = Lines(backstory.GetModExtension<BackstoryHediffExtension>());
-        var genes = ModsConfig.BiotechActive ? Lines(backstory.GetModExtension<BackstoryGeneExtension>()) : [];
-        var ideos = ModsConfig.IdeologyActive ? Lines(backstory.GetModExtension<BackstoryIdeoExtension>()) : [];
+        var passions = Lines<BackstoryPassionExtension>(backstory);
+        var hediffs = Lines<BackstoryHediffExtension>(backstory);
+        var genes = ModsConfig.BiotechActive ? Lines<BackstoryGeneExtension>(backstory) : [];
+        var ideos = ModsConfig.IdeologyActive ? Lines<BackstoryIdeoExtension>(backstory) : [];
 
         return passions.Concat(hediffs).Concat(genes).Concat(ideos);
     }
 
-    private static IEnumerable<string> Lines(BackstoryExtension? extension)
+    private static IEnumerable<string> Lines<T>(BackstoryDef backstory) where T : BackstoryExtension
     {
-        return extension?.DescriptionLines() ?? [];
+        return backstory.AllExtensions<T>().SelectMany(extension => extension.DescriptionLines());
     }
 }

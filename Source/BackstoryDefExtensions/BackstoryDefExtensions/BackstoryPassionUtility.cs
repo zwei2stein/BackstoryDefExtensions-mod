@@ -16,11 +16,11 @@ public static class BackstoryPassionUtility
 
     private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
     {
-        var extension = backstory?.GetModExtension<BackstoryPassionExtension>();
-        if (extension == null)
-            return;
+        var entries = backstory.AllExtensions<BackstoryPassionExtension>().SelectMany(extension => extension.skills).ToList();
+        if (Prefs.DevMode)
+            WarnAboutRepeatedSkills(backstory, entries);
 
-        foreach (var entry in extension.skills)
+        foreach (var entry in entries)
         {
             var skill = pawn.skills.GetSkill(entry.def);
             if (skill == null) 
@@ -40,6 +40,21 @@ public static class BackstoryPassionUtility
                     skill.passion = IntToPassion(level);
                 }
             }
+        }
+    }
+
+    // Possible mod conflict report.
+    private static void WarnAboutRepeatedSkills(BackstoryDef backstory, List<BackstorySkill> entries)
+    {
+        var repeatedSkills = entries
+            .Where(entry => entry?.def != null)
+            .GroupBy(entry => entry.def)
+            .Where(group => group.Count() > 1);
+
+        foreach (var repeated in repeatedSkills)
+        {
+            var warning = $"[BackstoryDefExtensions] Backstory {backstory.defName} changes passion of {repeated.Key.defName} {repeated.Count()} times, all changes are applied in order.";
+            Log.WarningOnce(warning, warning.GetHashCode());
         }
     }
 

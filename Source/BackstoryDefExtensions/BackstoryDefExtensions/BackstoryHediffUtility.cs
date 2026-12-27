@@ -16,11 +16,7 @@ public static class BackstoryHediffUtility
 
     private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
     {
-        var extension = backstory?.GetModExtension<BackstoryHediffExtension>();
-        if (extension == null)
-            return;
-
-        foreach (var entry in extension.hediffs)
+        foreach (var entry in backstory.AllExtensions<BackstoryHediffExtension>().SelectMany(extension => extension.hediffs))
         {
             if (entry?.def == null)
                 continue;

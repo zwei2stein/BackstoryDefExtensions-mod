@@ -31,8 +31,9 @@ public static class BackstoryIdeoUtility
 
     private static IEnumerable<BackstoryIdeo> EntriesFrom(BackstoryDef? backstory)
     {
-        var extension = backstory?.GetModExtension<BackstoryIdeoExtension>();
-        return extension?.ideos.Where(entry => entry?.memeDef != null) ?? [];
+        return backstory.AllExtensions<BackstoryIdeoExtension>()
+            .SelectMany(extension => extension.ideos)
+            .Where(entry => entry?.memeDef != null);
     }
 
     private static List<Ideo> FindBetterIdeos(Ideo currentIdeo, List<BackstoryIdeo> entries)

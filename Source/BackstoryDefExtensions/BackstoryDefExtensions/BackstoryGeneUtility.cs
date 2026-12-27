@@ -16,11 +16,7 @@ public static class BackstoryGeneUtility
 
     private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
     {
-        var extension = backstory?.GetModExtension<BackstoryGeneExtension>();
-        if (extension == null)
-            return;
-
-        foreach (var entry in extension.genes)
+        foreach (var entry in backstory.AllExtensions<BackstoryGeneExtension>().SelectMany(extension => extension.genes))
         {
             switch (entry.geneType)
             {
