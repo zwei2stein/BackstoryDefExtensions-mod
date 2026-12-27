@@ -13,6 +13,10 @@ Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=TOD
 
 [Steam blurb text is in this repo](/Publishing/steam.txt)
 
+![](/Publishing/01_backstories.png)
+![](/Publishing/02_backstories.png)
+![](/Publishing/03_backstories.png)
+
 ## License
 
 All original artwork included is Copyright © 2026 Petr Prokop, and distributed under the Creative Commons License Attribution-ShareAlike 4.0 International, or CC-BY-SA 4.0I.

@@ -59,6 +59,10 @@
                         <memeDef>Transhumanist</memeDef>
                         <action>Adopted</action>
                     </li>
+                    <li>
+                        <memeDef>Raider</memeDef>
+                        <action>Adopted</action>
+                    </li>
                 </ideos>
             </li>
         </modExtensions>

@@ -5,6 +5,7 @@ namespace BackstoryDefExtensions;
 
 public static class BackstoryIdeoUtility
 {
+    // Pawn has only one ideo, so entries of both backstories are matched together and ideo is set at most once.
     public static void Apply(Pawn pawn)
     {
         if (pawn.kindDef.preventIdeo || pawn.DevelopmentalStage.Baby())
@@ -13,83 +14,66 @@ public static class BackstoryIdeoUtility
         if (pawn.story == null || pawn.ideo?.Ideo == null)
             return;
 
-        ApplyFrom(pawn, pawn.story.Childhood);
-        ApplyFrom(pawn, pawn.story.Adulthood);
-    }
-
-    private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
-    {
-        var extension = backstory?.GetModExtension<BackstoryIdeoExtension>();
-        if (extension == null)
+        var entries = EntriesFrom(pawn.story.Childhood).Concat(EntriesFrom(pawn.story.Adulthood)).ToList();
+        if (entries.Count == 0)
             return;
 
-        foreach (var entry in extension.ideos)
+        var bestIdeos = FindBetterIdeos(pawn.ideo.Ideo, entries);
+        if (bestIdeos.Empty())
         {
-            switch (entry.action)
-            {
-                case MemeAction.Adopted:
-                {
-                    if (pawn.ideo.Ideo.memes.Contains(entry.memeDef))
-                    {
-                        if (Prefs.DevMode)
-                            Log.Message($"[BackstoryIdeoUtility] pawn already has ideo with {entry.memeDef} meme, skipping.");
-                        continue;
-                    }
-
-                    var foundIdeo = FindIdeoWithMeme(entry.memeDef);
-                    if (foundIdeo != null)
-                        pawn.ideo.SetIdeo(foundIdeo);
-                    
-                    break;
-                }
-                case MemeAction.NotAdopted:
-                {
-                    if (!pawn.ideo.Ideo.memes.Contains(entry.memeDef))
-                    {
-                        if (Prefs.DevMode)
-                            Log.Message($"[BackstoryIdeoUtility] pawn's ideo already does not have {entry.memeDef} meme, skipping.");
-                        continue;
-                    }
-                    
-                    var foundIdeo = FindIdeoWithoutMeme(entry.memeDef);
-                    if (foundIdeo != null)
-                        pawn.ideo.SetIdeo(foundIdeo);
-                    
-                    break;
-                }
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            if (Prefs.DevMode)
+                Log.Message($"[BackstoryIdeoUtility] no ideo fits backstories of {pawn.LabelShort} better than the current one, skipping.");
+            return;
         }
+
+        pawn.ideo.SetIdeo(PickPreferringPlayerIdeo(bestIdeos));
     }
 
-    private static Ideo? FindIdeoWithFallback(List<Ideo> matchingIdeos)
+    private static IEnumerable<BackstoryIdeo> EntriesFrom(BackstoryDef? backstory)
+    {
+        var extension = backstory?.GetModExtension<BackstoryIdeoExtension>();
+        return extension?.ideos.Where(entry => entry?.memeDef != null) ?? [];
+    }
+
+    private static List<Ideo> FindBetterIdeos(Ideo currentIdeo, List<BackstoryIdeo> entries)
+    {
+        var bestIdeos = new List<Ideo>();
+        var bestCount = CountFulfilled(currentIdeo, entries);
+
+        foreach (var ideo in Find.IdeoManager.IdeosListForReading)
+        {
+            var count = CountFulfilled(ideo, entries);
+            if (count > bestCount)
+            {
+                bestIdeos.Clear();
+                bestIdeos.Add(ideo);
+                bestCount = count;
+            }
+            else if (count == bestCount && !bestIdeos.Empty())
+            {
+                bestIdeos.Add(ideo);
+            }
+        }
+
+        return bestIdeos;
+    }
+
+    private static int CountFulfilled(Ideo ideo, List<BackstoryIdeo> entries)
+    {
+        return entries.Count(entry => ideo.memes.Contains(entry.memeDef) == (entry.action == MemeAction.Adopted));
+    }
+
+    private static Ideo PickPreferringPlayerIdeo(List<Ideo> ideos)
     {
         var playerFaction = Faction.OfPlayerSilentFail;
         if (playerFaction != null)
         {
-            var playerMatchingIdeos = matchingIdeos.FindAll(ideo => playerFaction.ideos.Has(ideo));
+            var playerIdeos = ideos.FindAll(ideo => playerFaction.ideos.Has(ideo));
 
-            if (!playerMatchingIdeos.Empty())
-                return playerMatchingIdeos.RandomElement();
+            if (!playerIdeos.Empty())
+                return playerIdeos.RandomElement();
         }
 
-        if (!matchingIdeos.Empty())
-            return matchingIdeos.RandomElement();
-        
-        return null;
+        return ideos.RandomElement();
     }
-
-    private static Ideo? FindIdeoWithMeme(MemeDef memeDef)
-    {
-        var matchingIdeos = Find.IdeoManager.IdeosListForReading.FindAll(ideo => ideo.memes.Contains(memeDef));
-        return FindIdeoWithFallback(matchingIdeos);
-    }
-    
-    private static Ideo? FindIdeoWithoutMeme(MemeDef memeDef)
-    {
-        var matchingIdeos = Find.IdeoManager.IdeosListForReading.FindAll(ideo => !ideo.memes.Contains(memeDef));
-        return FindIdeoWithFallback(matchingIdeos);
-    }
-    
 }
