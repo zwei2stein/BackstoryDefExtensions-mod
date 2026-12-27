@@ -3,7 +3,7 @@ using Verse;
 
 namespace BackstoryDefExtensions;
 
-public class BackstoryIdeoExtension : DefModExtension
+public class BackstoryIdeoExtension : BackstoryExtension
 {
     public List<BackstoryIdeo> ideos = new();
 
@@ -13,6 +13,20 @@ public class BackstoryIdeoExtension : DefModExtension
         {
             if (ideos[i].memeDef == null)
                 yield return $"ideos[{i}] has no memeDef (typo, or meme from a mod that is not loaded, MayRequire missing?)";
+        }
+    }
+
+    public override IEnumerable<string> DescriptionLines()
+    {
+        foreach (var entry in ideos)
+        {
+            if (entry?.memeDef == null)
+                continue;
+
+            var key = entry.action == MemeAction.Adopted
+                ? "BackstoryDefExtensions_IdeoAdopted"
+                : "BackstoryDefExtensions_IdeoNotAdopted";
+            yield return key.Translate(entry.memeDef.label.Named("MEME"));
         }
     }
 }

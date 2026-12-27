@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- BackstoryPassionExtension -->
+    
+    <BackstoryDefExtensions_PassionTarget>{SKILL} passion set to: {PASSION}</BackstoryDefExtensions_PassionTarget>
+    <BackstoryDefExtensions_PassionOffset>{SKILL} passion change: {OFFSET}</BackstoryDefExtensions_PassionOffset>
+    <BackstoryDefExtensions_PassionNone>none</BackstoryDefExtensions_PassionNone>
+    <BackstoryDefExtensions_PassionMinor>minor</BackstoryDefExtensions_PassionMinor>
+    <BackstoryDefExtensions_PassionMajor>major</BackstoryDefExtensions_PassionMajor>
+    
+    <!-- BackstoryHediffExtension -->
+
+    <BackstoryDefExtensions_HediffAdded>Starts with: {HEDIFF}</BackstoryDefExtensions_HediffAdded>
+    <BackstoryDefExtensions_HediffPart>{HEDIFF} ({PART})</BackstoryDefExtensions_HediffPart>
+    <BackstoryDefExtensions_HediffChance>{HEDIFF}, {CHANCE} chance</BackstoryDefExtensions_HediffChance>
+
+    <!-- BackstoryGeneExtension -->
+    
+    <BackstoryDefExtensions_GeneAdded>Gene added: {GENE}</BackstoryDefExtensions_GeneAdded>
+    <BackstoryDefExtensions_GeneRemoved>Gene removed: {GENE}</BackstoryDefExtensions_GeneRemoved>
+    
+    <!-- BackstoryIdeoExtension -->
+
+    <BackstoryDefExtensions_IdeoAdopted>Affinity for ideoligions with meme: {MEME}</BackstoryDefExtensions_IdeoAdopted>
+    <BackstoryDefExtensions_IdeoNotAdopted>Aversion to ideoligions with meme: {MEME}</BackstoryDefExtensions_IdeoNotAdopted>
+
+</LanguageData>

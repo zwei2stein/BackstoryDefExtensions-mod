@@ -3,7 +3,7 @@ using Verse;
 
 namespace BackstoryDefExtensions;
 
-public class BackstoryGeneExtension : DefModExtension
+public class BackstoryGeneExtension : BackstoryExtension
 {
     public List<BackstoryGene> genes = new();
 
@@ -15,6 +15,17 @@ public class BackstoryGeneExtension : DefModExtension
                 yield return $"genes[{i}] has no addGeneDef or removeGeneDef (typo, or gene from a mod that is not loaded, MayRequire missing?)";
             if (genes[i]?.addGeneDef != null && genes[i]?.removeGeneDef != null)
                 yield return $"genes[{i}] has both addGeneDef and removeGeneDef, only one per entry";
+        }
+    }
+
+    public override IEnumerable<string> DescriptionLines()
+    {
+        foreach (var entry in genes)
+        {
+            if (entry?.addGeneDef != null)
+                yield return "BackstoryDefExtensions_GeneAdded".Translate(entry.addGeneDef.label.Named("GENE"));
+            if (entry?.removeGeneDef != null)
+                yield return "BackstoryDefExtensions_GeneRemoved".Translate(entry.removeGeneDef.label.Named("GENE"));
         }
     }
 }

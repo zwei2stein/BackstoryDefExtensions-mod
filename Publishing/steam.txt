@@ -35,7 +35,7 @@ Note: If a pawn has a passion type from another mod, the +/- offset is not appli
 
 Note: Gene removal follows vanilla logic.
 
-Note: existing xenotype is not modified.
+Note: existing Xenotype is not modified.
 
 [hr][/hr]
 

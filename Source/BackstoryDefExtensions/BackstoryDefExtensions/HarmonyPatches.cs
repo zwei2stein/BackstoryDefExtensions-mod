@@ -1,4 +1,5 @@
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
 namespace BackstoryDefExtensions;
@@ -64,6 +65,22 @@ public static class Patch_PawnGenerator_GenerateGenes
         catch (Exception ex)
         {
             Log.ErrorOnce($"[BackstoryDefExtensions] Failed to add backstory genes to {pawn?.LabelShort}: {ex}", 1948206);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(BackstoryDef), nameof(BackstoryDef.FullDescriptionFor))]
+public static class Patch_BackstoryDef_FullDescriptionFor
+{
+    public static void Postfix(BackstoryDef __instance, ref TaggedString __result)
+    {
+        try
+        {
+            __result = BackstoryDescriptionUtility.AddTo((string)__result, __instance);
+        }
+        catch (Exception ex)
+        {
+            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to describe backstory {__instance?.defName}: {ex}", 1948208);
         }
     }
 }
