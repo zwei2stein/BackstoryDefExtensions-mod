@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <BackstoryDef>
+        <defName>BackstoryDefExtensions_Backstory_MultiSample1</defName>
+        <title>engineered genius</title>
+        <titleShort>genius</titleShort>
+        <description>[PAWN_nameDef] was born with a purpose. [PAWN_possessive] world got attacked by superior enemy and [PAWN_pronoun] was supposed to turn the tide, a perfect scientist to erase enemy technological advantage. [PAWN_nameDef] fell short of expectations, along with rest of [PAWN_possessive] peers. Secret program ended quietly.</description>
+        <slot>Childhood</slot>
+        <skillGains>
+            <Intellectual>+5</Intellectual>
+            <Medicine>+1</Medicine>
+            <Artistic>+1</Artistic>
+            <Melee>-4</Melee>
+        </skillGains>
+        <disallowedTraits>
+            <Bloodlust>0</Bloodlust>
+        </disallowedTraits>
+        <forcedTraits>
+            <GreatMemory>0</GreatMemory>
+        </forcedTraits>
+        <requiredWorkTags>Intellectual</requiredWorkTags>
+        <workDisables>Violent</workDisables>
+        <spawnCategories>
+            <li>Tribal</li>
+            <li>Outlander</li>
+        </spawnCategories>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryGeneExtension" MayRequire="Ludeon.RimWorld.Biotech">
+                <genes>
+                    <li>
+                        <addGeneDef>Learning_Fast</addGeneDef>
+                        <geneType>Endogene</geneType>
+                    </li>
+                </genes>
+            </li>
+            <li Class="BackstoryDefExtensions.BackstoryPassionExtension">
+                <skills>
+                    <li>
+                        <def>Intellectual</def>
+                        <passionOffset>1</passionOffset>
+                    </li>
+                    <li>
+                        <def>Melee</def>
+                        <passionOffset>-1</passionOffset>
+                    </li>
+                </skills>
+            </li>
+            <li Class="BackstoryDefExtensions.BackstoryHediffExtension">
+                <hediffs>
+                    <li MayRequire="Ludeon.RimWorld.Royalty">
+                        <def>Neurocalculator</def>
+                        <part>Brain</part>
+                    </li>
+                    <li MayRequire="Ludeon.RimWorld.Royalty">
+                        <def>LearningAssistant</def>
+                        <part>Brain</part>
+                    </li>
+                </hediffs>
+            </li>
+            <li Class="BackstoryDefExtensions.BackstoryIdeoExtension" MayRequire="Ludeon.RimWorld.Ideology">
+                <ideos>
+                    <li>
+                        <memeDef>Transhumanist</memeDef>
+                        <action>Adopted</action>
+                    </li>
+                </ideos>
+            </li>
+        </modExtensions>
+    </BackstoryDef>
+
+</Defs>

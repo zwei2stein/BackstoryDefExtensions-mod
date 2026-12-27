@@ -1,0 +1,27 @@
+[h1]BackstoryDef Extensions - Sample Backstories[/h1]
+
+This is a showcase of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=TODO]BackstoryDef Extensions[/url] mod.
+
+See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]Source code[/url].
+
+[h2]Features[/h2] 
+
+Child backstories:
+
+[list]
+    [*]Engineered genius
+    [*]Disfigured child
+    [*]Half-blinded child
+    [*]Troubled youth
+    [*]Boomalope whisperer
+[/list]
+
+[hr][/hr]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3651274426]My other mods[/url]
+
+[hr][/hr]
+
+[h2]Thanks[/h2]
+
+Many thanks to the RimWorld Modding Discord for their help and inspiration.

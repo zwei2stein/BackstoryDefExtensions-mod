@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <BackstoryDef>
+        <defName>BackstoryDefExtensions_Backstory_PassionSample1</defName>
+        <title>boomalope whisperer</title>
+        <titleShort>whisperer</titleShort>
+        <description>[PAWN_possessive] uncanny ability to understand animals and make [PAWN_objective]self understood got [PAWN_nameDef] often into trouble. It seemed [PAWN_pronoun] could actually talk to them. That made people think either that [PAWN_pronoun] was a freak or that [PAWN_possessive] special ability was something that can be turned into profit. [PAWN_nameDef] was not a demon, neither blessed by archotech, [PAWN_possessive] empathy was just strong.</description>
+        <slot>Childhood</slot>
+        <skillGains>
+            <Animals>5</Animals>
+            <Medicine>1</Medicine>
+            <Cooking>-2</Cooking>
+            <Social>-4</Social>
+        </skillGains>
+        <disallowedTraits>
+            <Psychopath>0</Psychopath>
+        </disallowedTraits>
+        <requiredWorkTags>Animals</requiredWorkTags>
+        <spawnCategories>
+            <li>Tribal</li>
+            <li>Outlander</li>
+        </spawnCategories>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryPassionExtension">
+                <skills>
+                    <li>
+                        <def>Animals</def>
+                        <targetPassion>Major</targetPassion>
+                    </li>
+                </skills>
+            </li>
+        </modExtensions>
+    </BackstoryDef>
+
+</Defs>

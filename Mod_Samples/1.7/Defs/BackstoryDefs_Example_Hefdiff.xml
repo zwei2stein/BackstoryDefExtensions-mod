@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <BackstoryDef>
+        <defName>BackstoryDefExtensions_Backstory_HefdiffSample1</defName>
+        <title>half-blinded child</title>
+        <titleShort>half-blinded</titleShort>
+        <description>As a child, [PAWN_nameDef] has had an accident: [PAWN_possessive] eye was shot out by another child while playing with bow. [PAWN_pronoun] was angry at first, but [PAWN_possessive] friend showed true remorse. Accidents happen, and [PAWN_pronoun] was lucky to be alive and healed. Walking out with such positive outlook surprised everyone that knew [PAWN_nameDef].</description>
+        <slot>Childhood</slot>
+        <skillGains>
+            <Shooting>-10</Shooting>
+            <Medicine>4</Medicine>
+            <Intellectual>2</Intellectual>
+            <Social>3</Social>
+        </skillGains>
+        <forcedTraits>
+            <Kind>0</Kind>
+        </forcedTraits>
+        <disallowedTraits>
+            <Abrasive>0</Abrasive>
+            <Psychopath>0</Psychopath>
+            <Jealous>0</Jealous>
+        </disallowedTraits>
+        <workDisables>Shooting</workDisables>
+        <spawnCategories>
+            <li>Tribal</li>
+            <li>Outlander</li>
+        </spawnCategories>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryHediffExtension">
+                <hediffs>
+                    <li>
+                        <def>MissingBodyPart</def>
+                        <part>Eye</part>
+                    </li>
+                </hediffs>
+            </li>
+        </modExtensions>
+    </BackstoryDef>
+
+</Defs>

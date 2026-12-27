@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <BackstoryDef MayRequire="Ludeon.RimWorld.Ideology">
+        <defName>BackstoryDefExtensions_Backstory_IdeoSample1</defName>
+        <title>troubled youth</title>
+        <titleShort>troubled</titleShort>
+        <description>[PAWN_nameDef] was always source of trouble. It started with missing things and ended with broken bones. [PAWN_pronoun] was nearly cast out many times and got second chance just a many times as well. [PAWN_possessive] parents never learned what - if anything - they did wrong. But they were never target of [PAWN_possessive] violence of theft. Eventually, [PAWN_nameDef] ran away on [PAWN_possessive] own to thrive in harsh rimworld.</description>
+        <slot>Childhood</slot>
+        <skillGains>
+            <Melee>+5</Melee>
+            <Shooting>+2</Shooting>
+            <Social>-2</Social>
+            <Intellectual>-1</Intellectual>
+        </skillGains>
+        <forcedTraits>
+            <Psychopath>0</Psychopath>
+        </forcedTraits>
+        <disallowedTraits>
+            <Kind>0</Kind>
+        </disallowedTraits>
+        <workDisables>Caring</workDisables>
+        <requiredWorkTags>Violent</requiredWorkTags>
+        <spawnCategories>
+            <li>Tribal</li>
+            <li>Outlander</li>
+        </spawnCategories>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryIdeoExtension">
+                <ideos>
+                    <li>
+                        <memeDef>Raider</memeDef>
+                        <action>Adopted</action>
+                    </li>
+                </ideos>
+            </li>
+        </modExtensions>
+    </BackstoryDef>
+
+</Defs>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    
+    <BackstoryDef MayRequire="Ludeon.RimWorld.Biotech">
+        <defName>BackstoryDefExtensions_Backstory_GeneSample1</defName>
+        <title>disfigured child</title>
+        <titleShort>disfigured</titleShort>
+        <description>[PAWN_nameDef] was born with deformity. [PAWN_possessive] home got surprise wastepack drop of when [PAWN_possessive] mother was pregnant. [PAWN_pronoun] was shunned by community and grew up thinking about revenge, first to [PAWN_possessive] own people, but later to the mechanitor that chose [PAWN_possessive] home as an easy drop off.</description>
+        <slot>Childhood</slot>
+        <skillGains>
+            <Melee>+5</Melee>
+            <Shooting>+5</Shooting>
+        </skillGains>
+        <disallowedTraits>
+            <Beauty>1</Beauty>
+            <Beauty>2</Beauty>
+        </disallowedTraits>
+        <forcedTraits>
+            <CreepyBreathing>0</CreepyBreathing>
+        </forcedTraits>
+        <requiredWorkTags>Violent</requiredWorkTags>
+        <workDisables>Social</workDisables>
+        <spawnCategories>
+            <li>Tribal</li>
+            <li>Outlander</li>
+        </spawnCategories>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryGeneExtension">
+                <genes>
+                    <li>
+                        <removeGeneDef>Beauty_Pretty</removeGeneDef>
+                    </li>
+                    <li>
+                        <removeGeneDef>Beauty_Beautiful</removeGeneDef>
+                    </li>
+                    <li>
+                        <addGeneDef>Beauty_VeryUgly</addGeneDef>
+                        <geneType>Xenogene</geneType>
+                    </li>
+                    <li>
+                        <addGeneDef>Nose_Pig</addGeneDef>
+                        <geneType>Xenogene</geneType>
+                    </li>
+                    <li>
+                        <addGeneDef>Brow_Heavy</addGeneDef>
+                        <geneType>Endogene</geneType>
+                    </li>
+                    <li>
+                        <addGeneDef>Head_Gaunt</addGeneDef>
+                        <geneType>Endogene</geneType>
+                    </li>
+                </genes>
+            </li>
+        </modExtensions>
+    </BackstoryDef>
+
+</Defs>
