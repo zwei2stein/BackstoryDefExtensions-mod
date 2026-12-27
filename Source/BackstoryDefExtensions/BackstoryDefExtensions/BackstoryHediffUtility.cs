@@ -45,11 +45,23 @@ public static class BackstoryHediffUtility
                 hediff.Severity = entry.severity.Value;
             
             if (entry.durationTicksRange.HasValue)
-                hediff.TryGetComp<HediffComp_Disappears>().ticksToDisappear = entry.durationTicksRange.Value.RandomInRange;
+            {
+                var disappears = hediff.TryGetComp<HediffComp_Disappears>();
+                if (disappears != null)
+                    disappears.ticksToDisappear = entry.durationTicksRange.Value.RandomInRange;
+                else if (Prefs.DevMode)
+                    WarnAboutIgnoredDuration(backstory, entry.def);
+            }
                 
             (hediff as IBackstoryHediff)?.PreAddFromBackstory(pawn, backstory);
             pawn.health.AddHediff(hediff, part);
         }
+    }
+
+    private static void WarnAboutIgnoredDuration(BackstoryDef backstory, HediffDef hediffDef)
+    {
+        var warning = $"[BackstoryDefExtensions] Backstory {backstory.defName} sets durationTicksRange for {hediffDef.defName}, but it has no HediffComp_Disappears. Duration is ignored.";
+        Log.WarningOnce(warning, warning.GetHashCode());
     }
     
 }
