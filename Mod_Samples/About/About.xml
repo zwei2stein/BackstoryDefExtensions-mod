@@ -3,7 +3,7 @@
     <name>BackstoryDef Extensions - Sample Backstories</name>
     <author>zwei2stein</author>
     <url>https://github.com/zwei2stein/BackstoryDefExtensions-mod/</url>
-    <description>This is collection of vanilla-friendly backstories that showcase BackstoryDef Extensions.</description>
+    <description>This is a collection of vanilla-friendly backstories that showcase BackstoryDef Extensions.</description>
     <packageId>zwei2stein.BackstoryDefExtensions.SampleBackstories</packageId>
     <modVersion>1.0.0</modVersion>
     <supportedVersions>
@@ -16,4 +16,7 @@
             <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=TODO</steamWorkshopUrl>
         </li>
     </modDependencies>
+    <loadAfter>
+        <li>zwei2stein.BackstoryDefExtensions</li>
+    </loadAfter>
 </ModMetaData>

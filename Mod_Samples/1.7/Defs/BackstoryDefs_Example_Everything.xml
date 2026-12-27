@@ -39,10 +39,6 @@
                         <def>Intellectual</def>
                         <passionOffset>1</passionOffset>
                     </li>
-                    <li>
-                        <def>Melee</def>
-                        <passionOffset>-1</passionOffset>
-                    </li>
                 </skills>
             </li>
             <li Class="BackstoryDefExtensions.BackstoryHediffExtension">
