@@ -26,30 +26,18 @@
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryGeneExtension">
-                <genes>
-                    <li>
-                        <removeGeneDef>Beauty_Pretty</removeGeneDef>
-                    </li>
-                    <li>
-                        <removeGeneDef>Beauty_Beautiful</removeGeneDef>
-                    </li>
-                    <li>
-                        <addGeneDef>Beauty_VeryUgly</addGeneDef>
-                        <geneType>Xenogene</geneType>
-                    </li>
-                    <li>
-                        <addGeneDef>Nose_Pig</addGeneDef>
-                        <geneType>Xenogene</geneType>
-                    </li>
-                    <li>
-                        <addGeneDef>Brow_Heavy</addGeneDef>
-                        <geneType>Endogene</geneType>
-                    </li>
-                    <li>
-                        <addGeneDef>Head_Gaunt</addGeneDef>
-                        <geneType>Endogene</geneType>
-                    </li>
-                </genes>
+                <removedGenes>
+                    <li>Beauty_Pretty</li>
+                    <li>Beauty_Beautiful</li>
+                </removedGenes>
+                <endogenes>
+                    <li>Brow_Heavy</li>
+                    <li>Head_Gaunt</li>
+                </endogenes>
+                <xenogenes>
+                    <li>Beauty_VeryUgly</li>
+                    <li>Nose_Pig</li>
+                </xenogenes>
             </li>
         </modExtensions>
     </BackstoryDef>

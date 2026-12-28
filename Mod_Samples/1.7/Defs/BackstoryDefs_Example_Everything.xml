@@ -26,20 +26,14 @@
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryGeneExtension" MayRequire="Ludeon.RimWorld.Biotech">
-                <genes>
-                    <li>
-                        <addGeneDef>Learning_Fast</addGeneDef>
-                        <geneType>Endogene</geneType>
-                    </li>
-                </genes>
+                <endogenes>
+                    <li>Learning_Fast</li>
+                </endogenes>
             </li>
             <li Class="BackstoryDefExtensions.BackstoryPassionExtension">
-                <skills>
-                    <li>
-                        <def>Intellectual</def>
-                        <passionOffset>1</passionOffset>
-                    </li>
-                </skills>
+                <passionOffsets>
+                    <Intellectual>1</Intellectual>
+                </passionOffsets>
             </li>
             <li Class="BackstoryDefExtensions.BackstoryHediffExtension">
                 <hediffs>
@@ -54,12 +48,9 @@
                 </hediffs>
             </li>
             <li Class="BackstoryDefExtensions.BackstoryIdeoExtension" MayRequire="Ludeon.RimWorld.Ideology">
-                <ideos>
-                    <li>
-                        <memeDef>Transhumanist</memeDef>
-                        <action>Adopted</action>
-                    </li>
-                </ideos>
+                <preferredMemes>
+                    <li>Transhumanist</li>
+                </preferredMemes>
             </li>
         </modExtensions>
     </BackstoryDef>

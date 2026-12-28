@@ -16,19 +16,18 @@ public static class BackstoryGeneUtility
 
     private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
     {
-        foreach (var entry in backstory.AllExtensions<BackstoryGeneExtension>().SelectMany(extension => extension.genes))
+        foreach (var extension in backstory.AllExtensions<BackstoryGeneExtension>())
         {
-            if (entry.addGeneDef != null)
-                pawn.genes.AddGene(entry.addGeneDef, entry.geneType == GeneType.Xenogene);
+            // Gene can be twice (Xeno + Endo)
+            var genesToRemove = pawn.genes.GenesListForReading.Where(gene => extension.removedGenes.Contains(gene.def)).ToList();
+            foreach (var gene in genesToRemove)
+                pawn.genes.RemoveGene(gene);
 
-            if (entry.removeGeneDef != null)
-            {
-                // Gene can be twice (Xeno + Endo)
-                var genesOfDef = pawn.genes.GenesListForReading.Where(gene => gene.def == entry.removeGeneDef).ToList();
-                foreach (var gene in genesOfDef)
-                    pawn.genes.RemoveGene(gene);
-            }
+            foreach (var geneDef in extension.endogenes.Where(geneDef => geneDef != null))
+                pawn.genes.AddGene(geneDef, false);
+
+            foreach (var geneDef in extension.xenogenes.Where(geneDef => geneDef != null))
+                pawn.genes.AddGene(geneDef, true);
         }
     }
-    
 }

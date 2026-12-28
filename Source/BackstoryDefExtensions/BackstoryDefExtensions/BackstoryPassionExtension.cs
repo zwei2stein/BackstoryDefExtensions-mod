@@ -1,3 +1,4 @@
+using System.Xml;
 using RimWorld;
 using Verse;
 
@@ -5,33 +6,28 @@ namespace BackstoryDefExtensions;
 
 public class BackstoryPassionExtension : BackstoryExtension
 {
-    public List<BackstorySkill> skills = new();
+    // Passions are set first, then offsets are applied
+    public List<BackstoryPassion> passions = new();
+    public List<SkillGain> passionOffsets = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
-        for (var i = 0; i < skills.Count; i++)
-        {
-            if (skills[i].def == null)
-                yield return $"skills[{i}] has no def (typo, or skill from a mod that is not loaded, MayRequire missing?)";
-            if (skills[i].passionOffset.HasValue && skills[i].targetPassion != null)
-                yield return $"skills[{i}] has both passionOffset and targetPassion, use only one of these values.";
-        }
+        return MissingDefErrors(passions.Select(entry => entry.skill).ToList(), nameof(passions))
+            .Concat(MissingDefErrors(passionOffsets.Select(entry => entry.skill).ToList(), nameof(passionOffsets)));
     }
 
     public override IEnumerable<string> DescriptionLines()
     {
-        foreach (var entry in skills)
-        {
-            if (entry?.def == null)
-                continue;
+        foreach (var entry in passions.Where(entry => entry.skill != null))
+            yield return "BackstoryDefExtensions_PassionTarget".Translate(SkillLabel(entry.skill).Named("SKILL"), PassionLabel(entry.passion).Named("PASSION"));
 
-            var skill = entry.def.skillLabel.CapitalizeFirst();
+        foreach (var entry in passionOffsets.Where(entry => entry.skill != null))
+            yield return "BackstoryDefExtensions_PassionOffset".Translate(SkillLabel(entry.skill).Named("SKILL"), entry.amount.ToString("+0;-0").Named("OFFSET"));
+    }
 
-            if (entry.targetPassion.HasValue)
-                yield return "BackstoryDefExtensions_PassionTarget".Translate(skill.Named("SKILL"), PassionLabel(entry.targetPassion.Value).Named("PASSION"));
-            if (entry.passionOffset.HasValue)
-                yield return "BackstoryDefExtensions_PassionOffset".Translate(skill.Named("SKILL"), entry.passionOffset.Value.ToString("+0;-0").Named("OFFSET"));
-        }
+    private static string SkillLabel(SkillDef skill)
+    {
+        return skill.skillLabel.CapitalizeFirst();
     }
 
     private static string PassionLabel(Passion passion)
@@ -46,9 +42,17 @@ public class BackstoryPassionExtension : BackstoryExtension
     }
 }
 
-public class BackstorySkill
+// Like vanilla SkillGain: <Animals>Major</Animals>
+public class BackstoryPassion
 {
-    public SkillDef def;
-    public Passion? targetPassion;
-    public int? passionOffset;
+    public SkillDef skill;
+    public Passion passion;
+
+    public void LoadDataFromXmlCustom(XmlNode xmlRoot)
+    {
+        DirectXmlCrossRefLoader.RegisterObjectWantsCrossRef(this, nameof(skill), xmlRoot.Name);
+
+        if (!Enum.TryParse(xmlRoot.InnerText.Trim(), out passion))
+            Log.Error($"[BackstoryDefExtensions] \"{xmlRoot.InnerText}\" is not a valid passion for {xmlRoot.Name}, use None, Minor or Major.");
+    }
 }

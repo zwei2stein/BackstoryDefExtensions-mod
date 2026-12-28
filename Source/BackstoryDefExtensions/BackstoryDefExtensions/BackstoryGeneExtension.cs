@@ -1,40 +1,27 @@
-using RimWorld;
 using Verse;
 
 namespace BackstoryDefExtensions;
 
 public class BackstoryGeneExtension : BackstoryExtension
 {
-    public List<BackstoryGene> genes = new();
+    // Genes are removed first, then added
+    public List<GeneDef> removedGenes = new();
+    public List<GeneDef> endogenes = new();
+    public List<GeneDef> xenogenes = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
-        for (var i = 0; i < genes.Count; i++)
-        {
-            if (genes[i]?.addGeneDef == null && genes[i]?.removeGeneDef == null)
-                yield return $"genes[{i}] has no addGeneDef or removeGeneDef (typo, or gene from a mod that is not loaded, MayRequire missing?)";
-            if (genes[i]?.addGeneDef != null && genes[i]?.removeGeneDef != null)
-                yield return $"genes[{i}] has both addGeneDef and removeGeneDef, only one per entry";
-        }
+        return MissingDefErrors(removedGenes, nameof(removedGenes))
+            .Concat(MissingDefErrors(endogenes, nameof(endogenes)))
+            .Concat(MissingDefErrors(xenogenes, nameof(xenogenes)));
     }
 
     public override IEnumerable<string> DescriptionLines()
     {
-        foreach (var entry in genes)
-        {
-            if (entry?.addGeneDef != null)
-                yield return "BackstoryDefExtensions_GeneAdded".Translate(entry.addGeneDef.label.Named("GENE"));
-            if (entry?.removeGeneDef != null)
-                yield return "BackstoryDefExtensions_GeneRemoved".Translate(entry.removeGeneDef.label.Named("GENE"));
-        }
-    }
-}
+        foreach (var gene in removedGenes.Where(gene => gene != null))
+            yield return "BackstoryDefExtensions_GeneRemoved".Translate(gene.label.Named("GENE"));
 
-public class BackstoryGene
-{
-    public GeneDef addGeneDef;
-    public GeneDef removeGeneDef;
-    
-    // Only relevant when gene is being added.
-    public GeneType geneType = GeneType.Endogene;
+        foreach (var gene in endogenes.Concat(xenogenes).Where(gene => gene != null))
+            yield return "BackstoryDefExtensions_GeneAdded".Translate(gene.label.Named("GENE"));
+    }
 }

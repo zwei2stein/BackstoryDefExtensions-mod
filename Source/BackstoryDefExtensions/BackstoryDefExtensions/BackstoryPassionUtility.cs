@@ -16,39 +16,39 @@ public static class BackstoryPassionUtility
 
     private static void ApplyFrom(Pawn pawn, BackstoryDef backstory)
     {
-        var entries = backstory.AllExtensions<BackstoryPassionExtension>().SelectMany(extension => extension.skills).ToList();
+        var extensions = backstory.AllExtensions<BackstoryPassionExtension>().ToList();
         if (Prefs.DevMode)
-            WarnAboutRepeatedSkills(backstory, entries);
+            WarnAboutRepeatedSkills(backstory, extensions);
 
-        foreach (var entry in entries)
+        foreach (var extension in extensions)
         {
-            var skill = pawn.skills.GetSkill(entry.def);
-            if (skill == null) 
-                continue;
-
-            if (entry.targetPassion != null)
+            foreach (var entry in extension.passions)
             {
-                skill.passion = (Passion)entry.targetPassion;
+                var skill = pawn.skills.GetSkill(entry.skill);
+                if (skill != null)
+                    skill.passion = entry.passion;
             }
 
-            if (entry.passionOffset.HasValue)
+            foreach (var entry in extension.passionOffsets)
             {
-                var passion =PassionToInt(skill.passion);
-                if (passion > -1)
-                {
-                    var level = PassionToInt(skill.passion) + entry.passionOffset;
-                    skill.passion = IntToPassion(level);
-                }
+                var skill = pawn.skills.GetSkill(entry.skill);
+                if (skill == null)
+                    continue;
+
+                var level = PassionToInt(skill.passion);
+                if (level > -1)
+                    skill.passion = IntToPassion(level + entry.amount);
             }
         }
     }
 
     // Possible mod conflict report.
-    private static void WarnAboutRepeatedSkills(BackstoryDef backstory, List<BackstorySkill> entries)
+    private static void WarnAboutRepeatedSkills(BackstoryDef backstory, List<BackstoryPassionExtension> extensions)
     {
-        var repeatedSkills = entries
-            .Where(entry => entry?.def != null)
-            .GroupBy(entry => entry.def)
+        var repeatedSkills = extensions
+            .SelectMany(extension => extension.passions.Select(entry => entry.skill).Concat(extension.passionOffsets.Select(entry => entry.skill)))
+            .Where(skill => skill != null)
+            .GroupBy(skill => skill)
             .Where(group => group.Count() > 1);
 
         foreach (var repeated in repeatedSkills)
@@ -69,9 +69,9 @@ public static class BackstoryPassionUtility
         };
     }
     
-    private static Passion IntToPassion(int? level)
+    private static Passion IntToPassion(int level)
     {
-        if (level is null or <= 0)
+        if (level <= 0)
             return Passion.None;
         
         if (level == 1)

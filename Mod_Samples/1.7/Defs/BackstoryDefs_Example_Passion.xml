@@ -23,12 +23,9 @@
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryPassionExtension">
-                <skills>
-                    <li>
-                        <def>Animals</def>
-                        <targetPassion>Major</targetPassion>
-                    </li>
-                </skills>
+                <passions>
+                    <Animals>Major</Animals>
+                </passions>
             </li>
         </modExtensions>
     </BackstoryDef>

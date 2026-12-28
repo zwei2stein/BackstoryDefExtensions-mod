@@ -5,7 +5,7 @@ namespace BackstoryDefExtensions;
 
 public static class BackstoryIdeoUtility
 {
-    // Pawn has only one ideo, so entries of both backstories are matched together and ideo is set at most once.
+    // Pawn has only one ideo, so memes of both backstories are matched together and ideo is set at most once.
     public static void Apply(Pawn pawn)
     {
         if (pawn.kindDef.preventIdeo || pawn.DevelopmentalStage.Baby())
@@ -18,11 +18,13 @@ public static class BackstoryIdeoUtility
         if (Faction.OfPlayerSilentFail == null)
             return;
 
-        var entries = EntriesFrom(pawn.story.Childhood).Concat(EntriesFrom(pawn.story.Adulthood)).ToList();
-        if (entries.Count == 0)
+        var extensions = pawn.story.Childhood.AllExtensions<BackstoryIdeoExtension>()
+            .Concat(pawn.story.Adulthood.AllExtensions<BackstoryIdeoExtension>())
+            .ToList();
+        if (extensions.Count == 0)
             return;
 
-        var bestIdeos = FindBetterIdeos(pawn.ideo.Ideo, entries);
+        var bestIdeos = FindBetterIdeos(pawn.ideo.Ideo, extensions);
         if (bestIdeos.Empty())
         {
             if (Prefs.DevMode)
@@ -33,21 +35,14 @@ public static class BackstoryIdeoUtility
         pawn.ideo.SetIdeo(PickPreferringPlayerIdeo(bestIdeos));
     }
 
-    private static IEnumerable<BackstoryIdeo> EntriesFrom(BackstoryDef? backstory)
-    {
-        return backstory.AllExtensions<BackstoryIdeoExtension>()
-            .SelectMany(extension => extension.ideos)
-            .Where(entry => entry?.memeDef != null);
-    }
-
-    private static List<Ideo> FindBetterIdeos(Ideo currentIdeo, List<BackstoryIdeo> entries)
+    private static List<Ideo> FindBetterIdeos(Ideo currentIdeo, List<BackstoryIdeoExtension> extensions)
     {
         var bestIdeos = new List<Ideo>();
-        var bestCount = CountFulfilled(currentIdeo, entries);
+        var bestCount = CountFulfilled(currentIdeo, extensions);
 
         foreach (var ideo in Find.IdeoManager.IdeosListForReading)
         {
-            var count = CountFulfilled(ideo, entries);
+            var count = CountFulfilled(ideo, extensions);
             if (count > bestCount)
             {
                 bestIdeos.Clear();
@@ -63,9 +58,9 @@ public static class BackstoryIdeoUtility
         return bestIdeos;
     }
 
-    private static int CountFulfilled(Ideo ideo, List<BackstoryIdeo> entries)
+    private static int CountFulfilled(Ideo ideo, List<BackstoryIdeoExtension> extensions)
     {
-        return entries.Count(entry => ideo.memes.Contains(entry.memeDef) == (entry.action == MemeAction.Adopted));
+        return extensions.Sum(extension => extension.CountFulfilled(ideo));
     }
 
     private static Ideo PickPreferringPlayerIdeo(List<Ideo> ideos)

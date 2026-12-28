@@ -5,54 +5,38 @@ namespace BackstoryDefExtensions;
 
 public class BackstoryIdeoExtension : BackstoryExtension
 {
-    public List<BackstoryIdeo> ideos = new();
+    //Note: if pawn is generated with fixed ideo, this will be skipped
+    //Note: memes of both backstories are matched together. Ideo which fulfills the most of them is picked, player ideos win ties
+    //Note: pawn keeps its ideo if no other ideo fulfills more memes
+
+    //Preferred: fulfilled if ideo has that meme
+    public List<MemeDef> preferredMemes = new();
+    //Avoided: fulfilled if ideo does not have that meme
+    public List<MemeDef> avoidedMemes = new();
+
+    public int CountFulfilled(Ideo ideo)
+    {
+        return preferredMemes.Count(meme => ideo.memes.Contains(meme)) + avoidedMemes.Count(meme => !ideo.memes.Contains(meme));
+    }
 
     public override IEnumerable<string> ConfigErrors()
     {
-        for (var i = 0; i < ideos.Count; i++)
-        {
-            if (ideos[i].memeDef == null)
-                yield return $"ideos[{i}] has no memeDef (typo, or meme from a mod that is not loaded, MayRequire missing?)";
-        }
-
-        var conflicts = ideos
-            .Where(entry => entry?.memeDef != null)
-            .GroupBy(entry => entry.memeDef)
+        var repeatedMemes = preferredMemes.Concat(avoidedMemes)
+            .Where(meme => meme != null)
+            .GroupBy(meme => meme)
             .Where(group => group.Count() > 1);
 
-        foreach (var conflict in conflicts)
-            yield return $"ideos has meme {conflict.Key.defName} multiple times, use it only once.";
+        return MissingDefErrors(preferredMemes, nameof(preferredMemes))
+            .Concat(MissingDefErrors(avoidedMemes, nameof(avoidedMemes)))
+            .Concat(repeatedMemes.Select(repeated => $"has meme {repeated.Key.defName} multiple times in {nameof(preferredMemes)} and {nameof(avoidedMemes)}, use it only once."));
     }
 
     public override IEnumerable<string> DescriptionLines()
     {
-        foreach (var entry in ideos)
-        {
-            if (entry?.memeDef == null)
-                continue;
+        foreach (var meme in preferredMemes.Where(meme => meme != null))
+            yield return "BackstoryDefExtensions_IdeoAdopted".Translate(meme.label.Named("MEME"));
 
-            var key = entry.action == MemeAction.Adopted
-                ? "BackstoryDefExtensions_IdeoAdopted"
-                : "BackstoryDefExtensions_IdeoNotAdopted";
-            yield return key.Translate(entry.memeDef.label.Named("MEME"));
-        }
+        foreach (var meme in avoidedMemes.Where(meme => meme != null))
+            yield return "BackstoryDefExtensions_IdeoNotAdopted".Translate(meme.label.Named("MEME"));
     }
-}
-
-public class BackstoryIdeo
-{
-    //Note: if pawn is generated with fixed ideo, this will be skipped
-    //Note: entries of both backstories are matched together. Ideo which fulfills the most entries is picked, player ideos win ties
-    //Note: pawn keeps its ideo if no other ideo fulfills more entries
-    
-    public MemeDef memeDef;
-    public MemeAction action = MemeAction.Adopted;
-}
-
-public enum MemeAction : byte
-{
-    //Adopted: fulfilled if ideo has that meme
-    Adopted,
-    //NotAdopted: fulfilled if ideo does not have that meme
-    NotAdopted
 }

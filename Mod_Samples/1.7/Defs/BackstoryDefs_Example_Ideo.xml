@@ -27,12 +27,9 @@
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryIdeoExtension">
-                <ideos>
-                    <li>
-                        <memeDef>Raider</memeDef>
-                        <action>Adopted</action>
-                    </li>
-                </ideos>
+                <preferredMemes>
+                    <li>Raider</li>
+                </preferredMemes>
             </li>
         </modExtensions>
     </BackstoryDef>
