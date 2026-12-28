@@ -1,6 +1,6 @@
 [h1]BackstoryDef Extensions - Sample Backstories[/h1]
 
-This is a showcase of the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=TODO]BackstoryDef Extensions[/url] mod.
+This is a showcase of the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3865281511]BackstoryDef Extensions[/url] mod.
 
 See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/url].
 

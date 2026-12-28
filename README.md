@@ -3,7 +3,7 @@
 
 ![](/Mod/About/Preview.png)
 
-Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=TODO>
+Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=3865281511>
 
 ## Quick about
 
