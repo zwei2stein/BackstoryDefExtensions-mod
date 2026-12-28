@@ -5,7 +5,7 @@
     <url>https://github.com/zwei2stein/BackstoryDefExtensions-mod/</url>
     <description>This is a collection of vanilla-friendly backstories that showcase BackstoryDef Extensions.</description>
     <packageId>zwei2stein.BackstoryDefExtensions.SampleBackstories</packageId>
-    <modVersion>1.0.0</modVersion>
+    <modVersion>1.0.1</modVersion>
     <supportedVersions>
         <li>1.7</li>
     </supportedVersions>

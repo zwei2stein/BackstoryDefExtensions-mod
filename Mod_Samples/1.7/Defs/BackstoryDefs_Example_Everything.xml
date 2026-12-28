@@ -21,8 +21,8 @@
         <requiredWorkTags>Intellectual</requiredWorkTags>
         <workDisables>Violent</workDisables>
         <spawnCategories>
-            <li>Tribal</li>
             <li>Outlander</li>
+            <li>Offworld</li>
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryGeneExtension" MayRequire="Ludeon.RimWorld.Biotech">

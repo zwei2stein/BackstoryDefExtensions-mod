@@ -24,6 +24,7 @@
         <spawnCategories>
             <li>Tribal</li>
             <li>Outlander</li>
+            <li>Offworld</li>
         </spawnCategories>
         <modExtensions>
             <li Class="BackstoryDefExtensions.BackstoryIdeoExtension">
