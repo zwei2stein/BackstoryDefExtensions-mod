@@ -14,6 +14,10 @@ public static class BackstoryIdeoUtility
         if (pawn.story == null || pawn.ideo?.Ideo == null)
             return;
 
+        // Changing ideo causes error if there is no player faction due to recording of history events
+        if (Faction.OfPlayerSilentFail == null)
+            return;
+
         var entries = EntriesFrom(pawn.story.Childhood).Concat(EntriesFrom(pawn.story.Adulthood)).ToList();
         if (entries.Count == 0)
             return;
@@ -66,15 +70,7 @@ public static class BackstoryIdeoUtility
 
     private static Ideo PickPreferringPlayerIdeo(List<Ideo> ideos)
     {
-        var playerFaction = Faction.OfPlayerSilentFail;
-        if (playerFaction != null)
-        {
-            var playerIdeos = ideos.FindAll(ideo => playerFaction.ideos.Has(ideo));
-
-            if (!playerIdeos.Empty())
-                return playerIdeos.RandomElement();
-        }
-
-        return ideos.RandomElement();
+        var playerIdeos = ideos.FindAll(ideo => Faction.OfPlayer.ideos.Has(ideo));
+        return playerIdeos.Empty() ? ideos.RandomElement() : playerIdeos.RandomElement();
     }
 }
