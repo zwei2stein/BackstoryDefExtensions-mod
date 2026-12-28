@@ -18,25 +18,8 @@ public static class BackstoryGeneUtility
     {
         foreach (var entry in backstory.AllExtensions<BackstoryGeneExtension>().SelectMany(extension => extension.genes))
         {
-            switch (entry.geneType)
-            {
-                case GeneType.Endogene:
-                {
-                    if (entry.addGeneDef != null)
-                        pawn.genes.AddGene(entry.addGeneDef, false);
-
-                    break;
-                }
-                case GeneType.Xenogene:
-                {
-                    if (entry.addGeneDef != null)
-                        pawn.genes.AddGene(entry.addGeneDef, true);
-
-                    break;
-                }
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            if (entry.addGeneDef != null)
+                pawn.genes.AddGene(entry.addGeneDef, entry.geneType == GeneType.Xenogene);
 
             if (entry.removeGeneDef != null)
             {
