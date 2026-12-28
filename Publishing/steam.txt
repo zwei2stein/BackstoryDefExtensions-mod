@@ -6,6 +6,8 @@ See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/
 
 See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/blob/main/Publishing/Docs.md]documentation[/url].
 
+Showcase mod: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3865287585]BackstoryDef Extensions - Sample Backstories[/url]
+
 [h2]Features[/h2]
 
 Note: this applies at pawn generation, if someone patches vanilla child backstory that is gained by baby growing up, nothing will happen.
