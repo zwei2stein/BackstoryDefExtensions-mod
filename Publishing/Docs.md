@@ -6,7 +6,7 @@ Backstories gained later, for example by a baby growing up, have no effect. *Ple
 
 If several mods patch the same extension onto one backstory, all of them are applied in order. *Please do not do that if you can help it*
 
-See sample backstories for live examples: [Mod_Samples](https://github.com/zwei2stein/BackstoryDefExtensions-mod/tree/main/Mod_Samples/1.7/Defs)
+See sample backstories for live examples: [Mod_Samples](https://github.com/zwei2stein/BackstoryDefExtensions-mod/tree/main/Mod_Samples/1.7)
 
 ```xml
 <modExtensions>
@@ -41,7 +41,7 @@ See sample backstories for live examples: [Mod_Samples](https://github.com/zwei2
             <Animals>Major</Animals>
         </passions>
         <!-- then moved by levels. Passions from other mods are not changed -->
-        <!-- and yes, +2 offset is same as setting Major, -2 is same as setting Minor -->
+        <!-- and yes, +2 offset is same as setting Major, -2 is same as setting None -->
         <passionOffsets>
             <Intellectual>1</Intellectual>
             <Melee>-1</Melee>

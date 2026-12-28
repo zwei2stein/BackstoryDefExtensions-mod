@@ -5,7 +5,7 @@
         <defName>BackstoryDefExtensions_Backstory_PassionSample1</defName>
         <title>boomalope whisperer</title>
         <titleShort>whisperer</titleShort>
-        <description>[PAWN_nameDef]'s uncanny ability to understand animals and make [PAWN_objective]self understood often got [PAWN_objective] into trouble. It seemed [PAWN_pronoun] could actually talk to them. That made people think either that [PAWN_pronoun] was a freak, or that [PAWN_possessive] special ability could be turned into profit. [PAWN_nameDef] was neither a demon nor blessed by an archotech. [PAWN_possessive] empathy was just strong.</description>
+        <description>[PAWN_nameDef]'s uncanny ability to understand animals and make [PAWN_objective]self understood often got [PAWN_objective] into trouble. It seemed [PAWN_pronoun] could actually talk to them. That made people think either that [PAWN_pronoun] was a freak or that [PAWN_possessive] special ability could be turned into profit. [PAWN_nameDef] was neither a demon nor blessed by an archotech. [PAWN_possessive] empathy was simply strong.</description>
         <slot>Childhood</slot>
         <skillGains>
             <Animals>5</Animals>

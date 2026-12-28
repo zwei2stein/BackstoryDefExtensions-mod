@@ -6,7 +6,7 @@ See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/
 
 [h2]Features[/h2] 
 
-Several vanilla friendly backstories.
+Several vanilla-friendly backstories.
 
 [h3]Childhood backstories:[/h3]
 
@@ -16,6 +16,7 @@ Several vanilla friendly backstories.
     [*]Half-blinded child
     [*]Troubled youth
     [*]Boomalope whisperer
+    [*]Cave child (Patched vanilla backstory)
 [/list]
 
 [hr][/hr]

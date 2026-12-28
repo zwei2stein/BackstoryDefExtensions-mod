@@ -5,7 +5,7 @@
         <defName>BackstoryDefExtensions_Backstory_GeneSample1</defName>
         <title>disfigured child</title>
         <titleShort>disfigured</titleShort>
-        <description>[PAWN_nameDef] was born with a deformity. [PAWN_possessive] home got a surprise drop of toxic wastepacks while [PAWN_possessive] mother was pregnant. [PAWN_pronoun] was shunned by the community and grew up thinking about revenge, first on [PAWN_possessive] own people, but later on the mechanitor who chose [PAWN_possessive] home as an easy dumping ground.</description>
+        <description>[PAWN_nameDef] was born with a deformity. [PAWN_possessive] home got an unexpected drop of toxic wastepacks while [PAWN_possessive] mother was pregnant. [PAWN_pronoun] was shunned by the community and grew up thinking about revenge, first on [PAWN_possessive] own people, but later on the mechanitor who chose [PAWN_possessive] home as an easy dumping ground.</description>
         <slot>Childhood</slot>
         <skillGains>
             <Melee>+5</Melee>

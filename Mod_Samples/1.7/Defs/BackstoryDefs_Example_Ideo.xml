@@ -5,7 +5,7 @@
         <defName>BackstoryDefExtensions_Backstory_IdeoSample1</defName>
         <title>troubled youth</title>
         <titleShort>troubled</titleShort>
-        <description>[PAWN_nameDef] was always a source of trouble. It started with missing things and ended with broken bones. [PAWN_pronoun] was nearly cast out many times, and got a second chance just as many times. [PAWN_possessive] parents never learned what, if anything, they did wrong, but they were never the target of [PAWN_possessive] violence or theft. Eventually, [PAWN_nameDef] ran away to thrive on a harsh rimworld.</description>
+        <description>[PAWN_nameDef] was always a source of trouble. It started with things going missing and ended with broken bones. [PAWN_pronoun] was nearly cast out many times and got a second chance just as many times. [PAWN_possessive] parents never learned what, if anything, they did wrong, but they were never the target of [PAWN_possessive] violence or theft. Eventually, [PAWN_nameDef] ran away to thrive on a harsh rimworld.</description>
         <slot>Childhood</slot>
         <skillGains>
             <Melee>+5</Melee>
