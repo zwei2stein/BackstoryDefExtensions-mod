@@ -21,7 +21,7 @@ public class BackstoryIdeoExtension : BackstoryExtension
             .Where(group => group.Count() > 1);
 
         foreach (var conflict in conflicts)
-            yield return $"ideos has meme {conflict.Key.defName} multiple times only use it once.";
+            yield return $"ideos has meme {conflict.Key.defName} multiple times, use it only once.";
     }
 
     public override IEnumerable<string> DescriptionLines()

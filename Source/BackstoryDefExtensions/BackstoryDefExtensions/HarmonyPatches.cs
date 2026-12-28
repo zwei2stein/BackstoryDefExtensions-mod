@@ -19,7 +19,8 @@ public static class Patch_PawnGenerator_GenerateInitialHediffs
         }
         catch (Exception ex)
         {
-            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to apply backstory ideo to {pawn?.LabelShort}: {ex}", 1948207);
+            var error = $"[BackstoryDefExtensions] Failed to apply backstory ideo to {pawn?.LabelShort}: {ex}";
+            Log.ErrorOnce(error, error.GetHashCode());
         }
     }
 
@@ -31,7 +32,8 @@ public static class Patch_PawnGenerator_GenerateInitialHediffs
         }
         catch (Exception ex)
         {
-            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to add backstory hediffs to {pawn?.LabelShort}: {ex}", 1948204);
+            var error = $"[BackstoryDefExtensions] Failed to add backstory hediffs to {pawn?.LabelShort}: {ex}";
+            Log.ErrorOnce(error, error.GetHashCode());
         }
     }
 }
@@ -47,7 +49,8 @@ public static class Patch_PawnGenerator_GenerateSkills
         }
         catch (Exception ex)
         {
-            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to add backstory passions to {pawn?.LabelShort}: {ex}", 1948205);
+            var error = $"[BackstoryDefExtensions] Failed to add backstory passions to {pawn?.LabelShort}: {ex}";
+            Log.ErrorOnce(error, error.GetHashCode());
         }
     }
 }
@@ -64,7 +67,8 @@ public static class Patch_PawnGenerator_GenerateGenes
         }
         catch (Exception ex)
         {
-            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to add backstory genes to {pawn?.LabelShort}: {ex}", 1948206);
+            var error = $"[BackstoryDefExtensions] Failed to add backstory genes to {pawn?.LabelShort}: {ex}";
+            Log.ErrorOnce(error, error.GetHashCode());
         }
     }
 }
@@ -80,7 +84,8 @@ public static class Patch_BackstoryDef_FullDescriptionFor
         }
         catch (Exception ex)
         {
-            Log.ErrorOnce($"[BackstoryDefExtensions] Failed to describe backstory {__instance?.defName}: {ex}", 1948208);
+            var error = $"[BackstoryDefExtensions] Failed to describe backstory {__instance?.defName}: {ex}";
+            Log.ErrorOnce(error, error.GetHashCode());
         }
     }
 }
