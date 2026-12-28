@@ -34,9 +34,9 @@ public class BackstoryIdeoExtension : BackstoryExtension
     public override IEnumerable<string> DescriptionLines()
     {
         foreach (var meme in preferredMemes.Where(meme => meme != null))
-            yield return "BackstoryDefExtensions_IdeoAdopted".Translate(meme.label.Named("MEME"));
+            yield return "BackstoryDefExtensions_PreferredMeme".Translate(meme.label.Named("MEME"));
 
         foreach (var meme in avoidedMemes.Where(meme => meme != null))
-            yield return "BackstoryDefExtensions_IdeoNotAdopted".Translate(meme.label.Named("MEME"));
+            yield return "BackstoryDefExtensions_AvoidedMeme".Translate(meme.label.Named("MEME"));
     }
 }

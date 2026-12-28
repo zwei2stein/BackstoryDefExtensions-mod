@@ -22,7 +22,7 @@
     
     <!-- BackstoryIdeoExtension -->
 
-    <BackstoryDefExtensions_IdeoAdopted>Affinity for ideoligions with meme: {MEME}</BackstoryDefExtensions_IdeoAdopted>
-    <BackstoryDefExtensions_IdeoNotAdopted>Aversion to ideoligions with meme: {MEME}</BackstoryDefExtensions_IdeoNotAdopted>
+    <BackstoryDefExtensions_PreferredMeme>Affinity for ideoligions with meme: {MEME}</BackstoryDefExtensions_PreferredMeme>
+    <BackstoryDefExtensions_AvoidedMeme>Aversion to ideoligions with meme: {MEME}</BackstoryDefExtensions_AvoidedMeme>
 
 </LanguageData>

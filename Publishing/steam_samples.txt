@@ -6,7 +6,9 @@ See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/
 
 [h2]Features[/h2] 
 
-Childhood backstories:
+Several vanilla friendly backstories.
+
+[h3]Childhood backstories:[/h3]
 
 [list]
     [*]Engineered genius

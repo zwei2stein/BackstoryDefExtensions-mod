@@ -4,6 +4,8 @@ A dependency that lets modders add extra detail to backstories.
 
 See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/]source code[/url].
 
+See [url=https://github.com/zwei2stein/BackstoryDefExtensions-mod/blob/main/Publishing/Docs.md]documentation[/url].
+
 [h2]Features[/h2]
 
 Note: this applies at pawn generation, if someone patches vanilla child backstory that is gained by baby growing up, nothing will happen.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    
+    <!-- Vanilla cave child: affinity for ideoligions with tunneler meme -->
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>Defs/BackstoryDef[defName="CaveChild30"]</xpath>
+        <value>
+            <li Class="BackstoryDefExtensions.BackstoryIdeoExtension" MayRequire="Ludeon.RimWorld.Ideology">
+                <preferredMemes>
+                    <li>Tunneler</li>
+                </preferredMemes>
+            </li>
+        </value>
+    </Operation>
+    
+</Patch>
